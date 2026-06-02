@@ -2,13 +2,17 @@ import {
   Body,
   Controller,
   Get,
+  Patch,
   Post,
   Query,
   Req,
   Res,
   UnauthorizedException,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service';
 
 import type {
@@ -69,12 +73,17 @@ export class AuthController {
   }
 
   @Post('forget-password')
-  forgetPassword(@Body() dto: ForgetPasswordRequestDto) {
+  forgetPassword(@Body() dto: any) {
     return this.authService.forgetPassword(dto);
   }
 
+  @Post('verify-otp')
+  verifyOtp(@Body() dto: any) {
+    return this.authService.verifyOtp(dto);
+  }
+
   @Post('reset-password')
-  resetPassword(@Body() dto: ResetPasswordRequestDto) {
+  resetPassword(@Body() dto: any) {
     return this.authService.resetPassword(dto);
   }
 
@@ -194,5 +203,22 @@ export class AuthController {
   @UseGuards(AuthGuard('jwt'))
   async myProfile(@Req() req: any) {
     return this.authService.myProfile(req.user.sub);
+  }
+
+  @Patch('update-profile')
+  @UseGuards(AuthGuard('jwt'))
+  @UseInterceptors(FileInterceptor('avatar'))
+  async updateProfile(
+    @Req() req: any,
+    @Body() dto: any,
+    @UploadedFile() file?: Express.Multer.File,
+  ) {
+    return this.authService.updateProfile(req.user.sub, dto, file);
+  }
+
+  @Patch('change-password')
+  @UseGuards(AuthGuard('jwt'))
+  async changePassword(@Req() req: any, @Body() dto: any) {
+    return this.authService.changePassword(req.user.sub, dto);
   }
 }

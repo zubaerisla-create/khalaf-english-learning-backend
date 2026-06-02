@@ -9,6 +9,7 @@ import { MailModule } from 'src/mail/mail.module';
 import { GoogleStrategy } from './google.strategy';
 import { JwtStrategy } from './jwt.strategy';
 import { GuardModule } from 'src/guards/guard.module';
+import { UploadModule } from 'src/upload/upload.module';
 
   console.log('JWT_SECRET: on auth module', process.env.JWT_SECRET);
 
@@ -28,6 +29,7 @@ import { GuardModule } from 'src/guards/guard.module';
 
     MailModule,
     GuardModule,
+    UploadModule,
   ],
   controllers: [AuthController,FinderController],
   providers: [AuthService, GoogleStrategy, JwtStrategy],

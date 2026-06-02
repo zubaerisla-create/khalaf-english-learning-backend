@@ -6,6 +6,9 @@ model User {
   password               String?
   role                   Role
   avatarUrl              String?
+  bio                    String?
+  otpCode                String?
+  otpExpiresAt           DateTime?
   createdAt              DateTime               @default(now())
   updatedAt              DateTime               @updatedAt
   isActive               Boolean                @default(true)
